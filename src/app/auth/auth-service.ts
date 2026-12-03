@@ -42,4 +42,9 @@ export class AuthService {
     this.token.set(null);
     this.username.set(null);
   }
+
+  register(username: string, password1: string, password2: string): Observable<object> {
+    return this.http.post(`${this.API_URL}/registration/`, { username, password1, password2 });
+  }
+
 }
