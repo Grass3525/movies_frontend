@@ -12,7 +12,6 @@ export class Logout {
   private router = inject(Router);
 
   onLogout(): void {
-    // Puliamo la sessione anche se il backend risponde con errore
     const done = () => {
       this.auth.clearSession();
       this.router.navigate(['/login']);

@@ -9,8 +9,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const router = inject(Router);
   const token = auth.getToken();
 
-  // Non mandiamo il token al login: un token scaduto farebbe fallire anche quello
-  if (token && !req.url.includes('/login/')) {
+  if (token && !/\/(login|registration)\//.test(req.url)) {
     req = req.clone({ setHeaders: { Authorization: `Token ${token}` } });
   }
 
