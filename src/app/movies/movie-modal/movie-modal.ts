@@ -1,6 +1,6 @@
-import { Component, inject, input, output } from '@angular/core';
+import { Component, effect, inject, input, output } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { NewMovie } from '../../models/movie';
+import { Movie, NewMovie } from '../../models/movie';
 import { StreamingChannel } from '../../models/streaming-channel';
 
 @Component({
@@ -13,9 +13,10 @@ export class MovieModal {
   private fb = inject(FormBuilder);
 
   channelList = input.required<StreamingChannel[]>();
-  addMovie = output<NewMovie>();
+  movie = input<Movie | null>(null);        // se presente: modalità modifica
+  save = output<NewMovie>();
 
-  addMovieForm = this.fb.nonNullable.group({
+  form = this.fb.nonNullable.group({
     title: ['', Validators.required],
     subtitle: [''],
     director: ['', Validators.required],
@@ -23,10 +24,26 @@ export class MovieModal {
     channels: [[] as number[]],
   });
 
+  constructor() {
+    effect(() => {
+      const m = this.movie();
+      if (m) {
+        this.form.patchValue({
+          title: m.title,
+          subtitle: m.subtitle ?? '',
+          director: m.director,
+          description: m.description,
+          channels: m.channels,
+        });
+      } else {
+        this.form.reset();
+      }
+    });
+  }
+
   onSubmit(): void {
-    if (this.addMovieForm.invalid) return;
-    const value = this.addMovieForm.getRawValue();
-    this.addMovie.emit({ ...value, subtitle: value.subtitle || null });
-    this.addMovieForm.reset();
+    if (this.form.invalid) return;
+    const value = this.form.getRawValue();
+    this.save.emit({ ...value, subtitle: value.subtitle || null });
   }
 }
