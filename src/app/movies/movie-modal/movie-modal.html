@@ -1,13 +1,14 @@
-<div class="modal fade" id="addMovieModal" tabindex="-1" aria-labelledby="addMovieModalLabel" aria-hidden="true">
+<div class="modal fade" id="movieModal" tabindex="-1" aria-labelledby="movieModalLabel" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
       <div class="modal-header">
-        <h1 class="modal-title fs-5" id="addMovieModalLabel">Add a new Movie</h1>
+        <h1 class="modal-title fs-5" id="movieModalLabel">
+          {{ movie() ? 'Edit movie' : 'Add a new Movie' }}
+        </h1>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
-        <form [formGroup]="addMovieForm" (ngSubmit)="onSubmit()">
-          <div class="mb-3">
+        <form [formGroup]="form" (ngSubmit)="onSubmit()">          <div class="mb-3">
             <label for="title" class="form-label">Title:</label>
             <input type="text" id="title" class="form-control" formControlName="title" />
           </div>
@@ -33,12 +34,8 @@
             <div class="form-text">Ctrl/Cmd + click for multiple selection</div>
           </div>
           <div class="d-flex gap-2 justify-content-end mt-4">
-            <button
-              type="submit"
-              class="btn btn-success"
-              data-bs-dismiss="modal"
-              [disabled]="addMovieForm.invalid">
-              Create
+            <button type="submit" class="btn btn-success" data-bs-dismiss="modal" [disabled]="form.invalid">
+              {{ movie() ? 'Save' : 'Create' }}
             </button>
             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
           </div>
