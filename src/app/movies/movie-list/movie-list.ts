@@ -41,7 +41,7 @@ export class MovieList implements OnInit {
   }
 
   startEdit(movie: Movie): void {
-    this.editing.set({ ...movie });   // nuovo oggetto: l'effect del modal riparte
+    this.editing.set({ ...movie });
   }
 
   onSave(movie: NewMovie): void {
