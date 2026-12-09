@@ -26,4 +26,10 @@ export class MovieItem {
   onDelete(): void {
     this.deleteMovie.emit(this.movie().id);
   }
+
+  editMovie = output<Movie>();
+
+  onEdit(): void {
+    this.editMovie.emit(this.movie());
+  }
 }
