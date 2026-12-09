@@ -2,28 +2,22 @@
   <div class="shadow p-4 rounded">
     <div class="d-flex justify-content-between align-items-center">
       <h2 class="fw-bold">Film</h2>
-      <button
-        type="button"
-        class="btn btn-warning rounded-circle"
-        data-bs-toggle="modal"
-        data-bs-target="#addMovieModal"
-        title="Add movie">
+      <button type="button" class="btn btn-warning rounded-circle"
+              data-bs-toggle="modal" data-bs-target="#movieModal"
+              (click)="startCreate()" title="Add movie">
         <span class="fa-solid fa-plus"></span>
       </button>
     </div>
     <hr />
 
-    @if (errorMessage()) {
-      <div class="alert alert-danger">{{ errorMessage() }}</div>
-    }
-
     <div class="movie-container">
       @for (movie of movieList(); track movie.id) {
-        <app-movie-item
-          [movie]="movie"
-          [channels]="channelList()"
-          (deleteMovie)="onDeleteMovie($event)">
-        </app-movie-item>
+      <app-movie-item
+        [movie]="movie"
+        [channels]="channelList()"
+        (editMovie)="startEdit($event)"
+        (deleteMovie)="onDeleteMovie($event)">
+      </app-movie-item>
       } @empty {
         <p>No movies found</p>
       }
@@ -31,4 +25,8 @@
   </div>
 </div>
 
-<app-movie-modal [channelList]="channelList()" (addMovie)="onAddMovie($event)"></app-movie-modal>
+<app-movie-modal
+  [channelList]="channelList()"
+  [movie]="editing()"
+  (save)="onSave($event)">
+</app-movie-modal>
