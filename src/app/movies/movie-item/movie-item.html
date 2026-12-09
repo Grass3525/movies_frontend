@@ -15,6 +15,12 @@
           </button>
           <ul class="dropdown-menu">
             <li>
+              <button class="dropdown-item" data-bs-toggle="modal"
+                      data-bs-target="#movieModal" (click)="onEdit()">
+                <span class="fa-solid fa-pen"></span> Edit
+              </button>
+            </li>
+            <li>
               <button class="dropdown-item" (click)="onDelete()">
                 <span class="fa-solid fa-trash"></span> Delete
               </button>
